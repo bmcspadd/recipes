@@ -30,6 +30,3 @@ Credit: Photo by @joefoodie, CC BY 2.0, https://commons.wikimedia.org/wiki/File:
 6. Spoon the chicken mixture into the crust-lined pie pan. Top with the second crust and flute the edge. Cut slits in several places.
 7. Bake at 425°F for 30 to 40 minutes, or until the crust is golden brown.
 8. Let stand for 6 minutes before serving.
-
-## Notes
-From frozen (handwritten on the cookbook page): bake 1 hour 15 minutes to 1 hour 30 minutes, covered for the first hour.
