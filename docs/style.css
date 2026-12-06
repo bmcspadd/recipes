@@ -28,7 +28,8 @@ background:var(--accent);color:#fff;font-weight:600;display:grid;place-items:cen
 .hero-text{position:relative;width:100%;padding:90px 24px 18px;color:#fff;
 background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
 .hero-text .desc,.hero-text .meta{color:rgba(255,255,255,.88)}
-.credit{margin-top:2.5em;font-size:.6em;color:var(--muted)}
+.credit{margin:2.5em 0 0;font-size:.6em;color:var(--muted)}
+.credit+.credit{margin-top:.4em}
 .index{list-style:none}
 .index a{display:block;padding:18px 20px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);
 border-radius:14px;color:var(--fg);font-weight:600}

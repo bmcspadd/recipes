@@ -13,6 +13,7 @@ Recipe file format:
     Cook: 1 hr 30 min
     Image: my-photo.jpg          (optional; a file in recipes/images/)
     Credit: Photo by X, CC BY-SA 2.0, https://source   (optional)
+    Source: Site name, https://original-recipe          (optional; shown as "Adapted from")
 
     ## Ingredients
     - item
@@ -66,7 +67,7 @@ def minutes(text):
 
 
 def parse(path):
-    recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "", "link": "",
+    recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "", "link": "", "source": "",
               "ingredients": [], "steps": [], "notes": []}
     section = "head"
     for raw in path.read_text(encoding="utf-8").splitlines():
@@ -81,7 +82,7 @@ def parse(path):
             continue
         if section == "head":
             m = re.match(r"(serves|prep|cook|yield|makes)\s*:\s*(.+)", line, re.I)
-            extra = re.match(r"(image|credit|link)\s*:\s*(.+)", line, re.I)
+            extra = re.match(r"(image|credit|link|source)\s*:\s*(.+)", line, re.I)
             if extra:
                 recipe[extra.group(1).lower()] = extra.group(2).strip()
             elif m:
@@ -169,6 +170,13 @@ def recipe_page(r):
     if r["credit"]:
         text = re.sub(r"(https?://\S+)", r'<a href="\1">source</a>', e(r["credit"]))
         credit = f'<p class="credit">{text}</p>'
+    if r["source"]:
+        m = re.match(r"(.*?),?\s*(https?://\S+)\s*$", r["source"])
+        if m:
+            credit = (f'<p class="credit">Adapted from <a href="{e(m.group(2))}">'
+                      f'{e(m.group(1) or m.group(2))}</a></p>' + credit)
+        else:
+            credit = f'<p class="credit">Adapted from {e(r["source"])}</p>' + credit
     body = f"""<nav><a href="./">← All recipes</a></nav>
 <article itemscope itemtype="https://schema.org/Recipe">
 {hero_open}
@@ -240,7 +248,8 @@ background:var(--accent);color:#fff;font-weight:600;display:grid;place-items:cen
 .hero-text{position:relative;width:100%;padding:90px 24px 18px;color:#fff;
 background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
 .hero-text .desc,.hero-text .meta{color:rgba(255,255,255,.88)}
-.credit{margin-top:2.5em;font-size:.6em;color:var(--muted)}
+.credit{margin:2.5em 0 0;font-size:.6em;color:var(--muted)}
+.credit+.credit{margin-top:.4em}
 .index{list-style:none}
 .index a{display:block;padding:18px 20px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);
 border-radius:14px;color:var(--fg);font-weight:600}
