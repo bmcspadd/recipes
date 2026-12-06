@@ -322,6 +322,8 @@ def main():
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
     (OUT / "recipe.js").write_text(JS, encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    for extra in (ROOT / "site").glob("*.html"):
+        shutil.copy(extra, OUT / extra.name)
     if (SRC / "images").exists():
         shutil.copytree(SRC / "images", OUT / "images")
     print(f"Built {len(recipes)} recipe(s) into {OUT}")

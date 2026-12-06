@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Device check</title>
+<style>
+:root{--bg:#fbf8f3;--fg:#1d1b18;--muted:#6b655c;--line:#e3dcd0;--ok:#1f7a3d;--no:#b4321f;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161412;--fg:#f1ece4;--muted:#a59d91;--line:#33302b;--ok:#6fd08c;--no:#ff8a73;--card:#1f1c19}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:20px/1.35 -apple-system,system-ui,sans-serif}
+h1{font-size:1.3em;margin:0 0 4px}
+h2{font-size:.8em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}
+p{margin:0 0 8px;color:var(--muted);font-size:.8em}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);width:46%}
+td:last-child{font-weight:600;word-break:break-word}
+.yes{color:var(--ok)}.no{color:var(--no)}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin-top:12px}
+</style>
+</head>
+<body>
+<h1>Device check</h1>
+<p>Open this on the display. Then hand it back to your iPhone, or photograph the screen.</p>
+<div id="out"></div>
+<button id="copy" hidden>Copy results</button>
+<script>
+(function () {
+  function has(v) { return v ? 'yes' : 'no'; }
+  function mq(q) { return window.matchMedia && matchMedia(q).matches; }
+
+  var storage = 'no', firstSeen = '', visits = '';
+  try {
+    var now = Date.now();
+    var first = parseInt(localStorage.getItem('dc_first') || '0', 10);
+    var count = parseInt(localStorage.getItem('dc_count') || '0', 10) + 1;
+    if (!first) { first = now; localStorage.setItem('dc_first', String(first)); }
+    localStorage.setItem('dc_count', String(count));
+    storage = 'yes';
+    var mins = Math.round((now - first) / 60000);
+    firstSeen = mins < 90 ? mins + ' min ago' : mins < 2880 ? Math.round(mins / 60) + ' hr ago' : Math.round(mins / 1440) + ' days ago';
+    visits = String(count);
+  } catch (e) {}
+
+  var vv = window.visualViewport;
+  var here = [
+    ['Viewport (CSS px)', innerWidth + ' x ' + innerHeight],
+    ['Screen (CSS px)', screen.width + ' x ' + screen.height],
+    ['Pixel ratio', String(window.devicePixelRatio)],
+    ['Visual viewport', vv ? Math.round(vv.width) + ' x ' + Math.round(vv.height) + ' @' + vv.scale : 'n/a'],
+    ['Colour scheme', mq('(prefers-color-scheme: dark)') ? 'dark' : 'light'],
+    ['Touch points', String(navigator.maxTouchPoints || 0)],
+    ['Hover / fine pointer', has(mq('(hover: hover)')) + ' / ' + has(mq('(pointer: fine)'))],
+    ['Standalone web app', has(navigator.standalone || mq('(display-mode: standalone)'))],
+    ['Speech recognition', has(window.SpeechRecognition || window.webkitSpeechRecognition)],
+    ['Speech synthesis', has(window.speechSynthesis)],
+    ['Screen wake lock', has('wakeLock' in navigator)],
+    ['Service worker', has('serviceWorker' in navigator)],
+    ['Share sheet', has(navigator.share)],
+    ['Storage works', storage],
+    ['First seen here', firstSeen || 'n/a'],
+    ['Visits counted', visits || 'n/a'],
+    ['User agent', navigator.userAgent]
+  ];
+
+  function table(title, note, rows) {
+    var h = '<h2>' + title + '</h2>' + (note ? '<p>' + note + '</p>' : '') + '<table>';
+    rows.forEach(function (r) {
+      var cls = r[1] === 'yes' ? 'yes' : r[1] === 'no' ? 'no' : '';
+      var cell = document.createElement('span'); cell.textContent = r[1];
+      h += '<tr><td>' + r[0] + '</td><td class="' + cls + '">' + cell.innerHTML + '</td></tr>';
+    });
+    return h + '</table>';
+  }
+
+  var carried = null;
+  try {
+    var m = location.hash.match(/^#r=(.+)$/);
+    if (m) carried = JSON.parse(decodeURIComponent(m[1]));
+  } catch (e) {}
+
+  var html = '';
+  var sameDevice = carried && carried[carried.length - 1][1] === navigator.userAgent;
+  if (carried && !sameDevice) {
+    html += table('Carried in the link', 'Captured on the device that first opened this page.', carried);
+  }
+  html += table('This device, now', '', here);
+  document.getElementById('out').innerHTML = html;
+
+  if (!carried) {
+    try { history.replaceState(null, '', '#r=' + encodeURIComponent(JSON.stringify(here))); } catch (e) {}
+  }
+
+  var text = ((carried && !sameDevice) ? carried : here).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
+  var btn = document.getElementById('copy');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    btn.hidden = false;
+    btn.onclick = function () {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; });
+    };
+  }
+})();
+</script>
+</body>
+</html>
