@@ -22,6 +22,12 @@ Recipe file format:
 
     ## Notes
     anything
+
+A recipe that lives on someone else's website is just a title and a link;
+it appears in the index and opens the original page:
+
+    # Title
+    Link: https://example.com/recipe
 """
 import html
 import json
@@ -60,7 +66,7 @@ def minutes(text):
 
 
 def parse(path):
-    recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "",
+    recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "", "link": "",
               "ingredients": [], "steps": [], "notes": []}
     section = "head"
     for raw in path.read_text(encoding="utf-8").splitlines():
@@ -75,7 +81,7 @@ def parse(path):
             continue
         if section == "head":
             m = re.match(r"(serves|prep|cook|yield|makes)\s*:\s*(.+)", line, re.I)
-            extra = re.match(r"(image|credit)\s*:\s*(.+)", line, re.I)
+            extra = re.match(r"(image|credit|link)\s*:\s*(.+)", line, re.I)
             if extra:
                 recipe[extra.group(1).lower()] = extra.group(2).strip()
             elif m:
@@ -193,11 +199,14 @@ def recipe_page(r):
 
 def index_page(recipes):
     e = html.escape
-    items = "\n".join(
-        f'<li><a href="{r["slug"]}.html">{e(r["title"])}'
-        + (f'<small>{e(" · ".join(r["meta"].values()))}</small>' if r["meta"] else "")
-        + "</a></li>"
-        for r in recipes)
+    def item(r):
+        if r["link"]:
+            host = re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", r["link"])
+            return (f'<li><a href="{e(r["link"])}">{e(r["title"])}'
+                    f'<small>{e(host)} ↗</small></a></li>')
+        small = f'<small>{e(" · ".join(r["meta"].values()))}</small>' if r["meta"] else ""
+        return f'<li><a href="{r["slug"]}.html">{e(r["title"])}{small}</a></li>'
+    items = "\n".join(item(r) for r in recipes)
     return page("Recipes", f'<h1>Recipes</h1>\n<ul class="index">\n{items}\n</ul>')
 
 
@@ -260,6 +269,8 @@ def main():
     OUT.mkdir()
     recipes = sorted((parse(p) for p in SRC.glob("*.md")), key=lambda r: r["title"].lower())
     for r in recipes:
+        if r["link"]:
+            continue
         (OUT / f"{r['slug']}.html").write_text(recipe_page(r), encoding="utf-8")
     (OUT / "index.html").write_text(index_page(recipes), encoding="utf-8")
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
