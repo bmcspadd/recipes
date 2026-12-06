@@ -1,11 +1,14 @@
 # Lentil Chili
 
+Category: Soups & Chili
+Tags: vegetarian, make-ahead
 Serves: 6
 Prep: 5 min
 Cook: 30 min
 Image: lentil-chili.jpg
 Credit: Photo by Carstor, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg
 Source: Live Eat Learn, https://www.liveeatlearn.com/lentil-chili/
+Mix: chili-seasoning
 
 ## Ingredients
 - 1 tbsp oil
@@ -15,19 +18,6 @@ Source: Live Eat Learn, https://www.liveeatlearn.com/lentil-chili/
 - 1 bag (16 oz) brown lentils
 - 2 cans (14.5 oz each) petite diced tomatoes
 - 1 can (15 oz) black beans, not drained
-
-## Mix: Chili seasoning
-- 2 tbsp chili powder
-- 2 tsp cumin
-- 1 tsp salt
-- 1/2 tsp garlic powder
-- 1/2 tsp onion powder
-- 1/2 tsp ground black pepper
-- 1/2 tsp paprika (smoked works too)
-- 1/2 tsp oregano
-- 1/2 tsp cocoa powder
-- 1/4 tsp cayenne pepper
-Makes one packet's worth, exactly what this chili needs. Keeps about 6 months in an airtight jar.
 
 ## Steps
 1. No seasoning packet? Stir together 2 tbsp chili powder, 2 tsp cumin, 1 tsp salt, 1/2 tsp each of garlic powder, onion powder, black pepper, paprika, oregano and cocoa powder, and 1/4 tsp cayenne.

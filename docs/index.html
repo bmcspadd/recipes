@@ -5,15 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Recipes</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=a36fcce8">
 
 </head>
-<body>
+<body class="home">
+<header class="top">
 <h1>Recipes</h1>
-<ul class="index">
-<li><a href="french-toast.html">French Toast<small>8 slices · 4 min per slice</small></a></li>
-<li><a href="lentil-chili.html">Lentil Chili<small>6 · 5 min · 30 min</small></a></li>
-<li><a href="mediterranean-bean-salad.html">Mediterranean Bean Salad<small>6 · 20 min</small></a></li>
-</ul>
+<div class="search">
+<input id="q" type="search" placeholder="Search recipes or ingredients" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search recipes">
+<button id="mic" type="button" aria-label="Search by voice" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.6a6 6 0 0 0 5-5.9Z"/></svg></button>
+</div>
+</header>
+<div class="chips" id="cats"><button class="chip on" type="button" data-cat="">All</button><button class="chip" type="button" data-cat="Breakfast">Breakfast</button><button class="chip" type="button" data-cat="Soups &amp; Chili">Soups &amp; Chili</button><button class="chip" type="button" data-cat="Salads &amp; Sides">Salads &amp; Sides</button><button class="chip" type="button" data-cat="Basics">Basics</button></div>
+<div class="chips" id="filters"><button class="chip" type="button" data-f="quick">Under 30 min</button><button class="chip" type="button" data-f="tag:make-ahead">Make-ahead</button><button class="chip" type="button" data-f="tag:no-cook">No-cook</button><button class="chip" type="button" data-f="tag:pantry">Pantry</button><button class="chip" type="button" data-f="tag:vegetarian">Vegetarian</button></div>
+<section class="shelf" id="favs" hidden><h2>Favorites</h2><div class="row"></div></section>
+<section class="shelf" id="recent" hidden><h2>Recent</h2><div class="row"></div></section>
+<h2 class="count" id="count">All recipes</h2>
+<div class="grid" id="grid">
+<div class="tile" data-slug="chili-seasoning"><a href="chili-seasoning.html"><img src="images/thumbs/chili-seasoning.jpg" alt="" loading="lazy" width="480" height="360"><span class="tt">Chili Seasoning</span><span class="tm">5 min · Basics</span></a><button class="star" type="button" aria-label="Favorite" aria-pressed="false" hidden>☆</button></div>
+<div class="tile" data-slug="french-toast"><a href="french-toast.html"><img src="images/thumbs/french-toast.jpg" alt="" loading="lazy" width="480" height="360"><span class="tt">French Toast</span><span class="tm">4 min · Breakfast</span></a><button class="star" type="button" aria-label="Favorite" aria-pressed="false" hidden>☆</button></div>
+<div class="tile" data-slug="lentil-chili"><a href="lentil-chili.html"><img src="images/thumbs/lentil-chili.jpg" alt="" loading="lazy" width="480" height="360"><span class="tt">Lentil Chili</span><span class="tm">35 min · Soups &amp; Chili</span></a><button class="star" type="button" aria-label="Favorite" aria-pressed="false" hidden>☆</button></div>
+<div class="tile" data-slug="mediterranean-bean-salad"><a href="mediterranean-bean-salad.html"><img src="images/thumbs/mediterranean-bean-salad.jpg" alt="" loading="lazy" width="480" height="360"><span class="tt">Mediterranean Bean Salad</span><span class="tm">20 min · Salads &amp; Sides</span></a><button class="star" type="button" aria-label="Favorite" aria-pressed="false" hidden>☆</button></div>
+</div>
+<p class="empty" id="empty" hidden>No recipes match. <button type="button" id="clear">Show everything</button></p>
+<script id="idx" type="application/json">[{"s":"chili-seasoning","t":"Chili Seasoning","u":"chili-seasoning.html","c":"Basics","g":["pantry","vegetarian"],"m":5,"i":"black cayenne chili cocoa cumin garlic ground onion oregano paprika pepper powder salt smoked tbsp too tsp works","h":"","p":"images/thumbs/chili-seasoning.jpg"},{"s":"french-toast","t":"French Toast","u":"french-toast.html","c":"Breakfast","g":["vegetarian"],"m":4,"i":"cinnamon coarse cream cup eggs extract heavy large saigon salt sea slices texas toast tsp vanilla","h":"","p":"images/thumbs/french-toast.jpg"},{"s":"lentil-chili","t":"Lentil Chili","u":"lentil-chili.html","c":"Soups & Chili","g":["vegetarian","make-ahead"],"m":35,"i":"bag beans black broth brown can cans chili cups diced drained each homemade lentils medium mix not oil onion packet petite seasoning tbsp the tomatoes vegetable white","h":"","p":"images/thumbs/lentil-chili.jpg"},{"s":"mediterranean-bean-salad","t":"Mediterranean Bean Salad","u":"mediterranean-bean-salad.html","c":"Salads & Sides","g":["vegetarian","make-ahead","no-cook"],"m":20,"i":"about and beans can cans celery chickpeas chopped cloves cucumber cup diced dill drained each extra fine flakes fresh garlic juice kidney lemon lemons medium minced mint oil olive onion parsley peeled pepper pinch red rinsed salt seeded small stalks tbsp tsp virgin","h":"","p":"images/thumbs/mediterranean-bean-salad.jpg"}]</script>
+<script>window.QUICK_MINUTES=30;</script>
+<script src="index.js?v=c4aab7b5"></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 # Mediterranean Bean Salad
 
+Category: Salads & Sides
+Tags: vegetarian, make-ahead, no-cook
 Serves: 6
 Prep: 20 min
 Image: mediterranean-bean-salad.jpg

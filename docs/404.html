@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recipes</title>
+<script>
+// Any unknown address becomes a search: /recipes/chili -> /recipes/?q=chili
+(function () {
+  var base = '/recipes/';
+  var rest = decodeURIComponent(location.pathname);
+  if (rest.indexOf(base) === 0) rest = rest.slice(base.length);
+  rest = rest.replace(/\.html?$/i, '').replace(/[\/\-_+]+/g, ' ').trim();
+  location.replace(base + (rest ? '?q=' + encodeURIComponent(rest) : ''));
+})();
+</script>
+</head>
+<body>
+<p><a href="/recipes/">Recipes</a></p>
+</body>
+</html>
