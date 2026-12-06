@@ -61,7 +61,7 @@ OUT = ROOT / "docs"
 SITE_URL = "https://bmcspadd.github.io/recipes/"
 BASE_PATH = "/recipes/"
 
-CATEGORIES = ["Breakfast", "Mains", "Soups & Chili", "Salads & Sides",
+CATEGORIES = ["Breakfast", "Appetizers & Snacks", "Mains", "Soups & Chili", "Salads & Sides",
               "Baking & Desserts", "Basics"]
 QUICK_MINUTES = 30
 HERO_PX = 1200
