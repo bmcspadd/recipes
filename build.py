@@ -324,7 +324,6 @@ def recipe_page(r, shared, used_in):
               '<button type="button" data-x="3">3×</button></div>')
     jump_notes = '<a href="#notes">Notes</a>' if r["notes"] else ""
     body = f"""<nav class="bar"><a class="back" href="./">‹ Recipes</a>
-<span class="jump"><a href="#ingredients">Ingredients</a><a href="#steps">Steps</a>{jump_notes}</span>
 <button class="star" type="button" aria-label="Favorite" aria-pressed="false" hidden>☆</button></nav>
 <article itemscope itemtype="https://schema.org/Recipe" data-slug="{r['slug']}">
 {hero_open}
@@ -332,6 +331,7 @@ def recipe_page(r, shared, used_in):
 {desc}
 <p class="meta">{meta}</p>
 {hero_close}
+<nav class="jump"><a href="#ingredients">Ingredients</a><a href="#steps">Steps</a>{jump_notes}</nav>
 <div class="cols">
 <section id="ingredients" class="ingredients"><div class="h2row"><h2>Ingredients</h2>{scaler}</div>
 <p class="scalenote" hidden>Scaled <b></b>. Amounts written in the steps, and in Start Cooking, stay at 1×.</p>
@@ -405,8 +405,7 @@ def index_page(entries):
 <button id="mic" type="button" aria-label="Search by voice" hidden>{MIC_SVG}</button>
 </div>
 </header>
-<div class="chips" id="cats">{cat_chips}</div>
-<div class="chips" id="filters">{filter_chips}</div>
+<div class="chipbar"><div class="chips" id="cats">{cat_chips}</div><div class="chips" id="filters">{filter_chips}</div></div>
 <section class="shelf" id="favs" hidden><h2>Favorites</h2><div class="row"></div></section>
 <section class="shelf" id="recent" hidden><h2>Recent</h2><div class="row"></div></section>
 <h2 class="count" id="count">All recipes</h2>
