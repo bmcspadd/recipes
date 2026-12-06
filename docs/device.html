@@ -23,7 +23,7 @@ button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--
 </head>
 <body>
 <h1>Device check</h1>
-<p>Open this on the display. Then hand it back to your iPhone, or photograph the screen.</p>
+<p>Open this on the display, then photograph the “This device, now” table, or hand the page back to your iPhone.</p>
 <div id="out"></div>
 <button id="copy" hidden>Copy results</button>
 <script>
@@ -82,18 +82,22 @@ button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--
   } catch (e) {}
 
   var html = '';
-  var sameDevice = carried && carried[carried.length - 1][1] === navigator.userAgent;
+  // Same device if the user agent, screen size and pixel ratio all match.
+  function ident(rows) { return [rows[rows.length - 1][1], rows[1][1], rows[2][1]].join('|'); }
+  var sameDevice = carried && ident(carried) === ident(here);
   if (carried && !sameDevice) {
     html += table('Carried in the link', 'Captured on the device that first opened this page.', carried);
   }
   html += table('This device, now', '', here);
   document.getElementById('out').innerHTML = html;
 
-  if (!carried) {
-    try { history.replaceState(null, '', '#r=' + encodeURIComponent(JSON.stringify(here))); } catch (e) {}
-  }
+  // The link always carries the numbers of the device showing it now, so
+  // handing the page to another device takes this device's results along.
+  try { history.replaceState(null, '', '#r=' + encodeURIComponent(JSON.stringify(here))); } catch (e) {}
 
-  var text = ((carried && !sameDevice) ? carried : here).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
+  function lines(rows) { return rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'); }
+  var text = 'THIS DEVICE\n' + lines(here);
+  if (carried && !sameDevice) text = 'CARRIED IN THE LINK (other device)\n' + lines(carried) + '\n\n' + text;
   var btn = document.getElementById('copy');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     btn.hidden = false;

@@ -3,7 +3,6 @@
 Category: Breakfast
 Tags: vegetarian
 Makes: 8 slices
-Cook: 4 min per slice
 Image: french-toast.jpg
 Credit: Photo by Ocdp, CC0, https://commons.wikimedia.org/wiki/File:French_toast_001.jpg
 
