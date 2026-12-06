@@ -86,11 +86,10 @@
     var query = input.value;
     var active = !!(norm(query) || cat || Object.keys(filters).length);
     results = search(data.filter(passes), query);
-    if (!norm(query) && storageOK) {
+    if (!norm(query)) {
       // Not searching: favorites lead, the rest stay alphabetical.
-      var lead = read('rp_favs') || [];
       results.sort(function (a, b) {
-        return (lead.indexOf(b.d.s) !== -1) - (lead.indexOf(a.d.s) !== -1) || (a.d.t < b.d.t ? -1 : 1);
+        return (b.d.f || 0) - (a.d.f || 0) || (a.d.t < b.d.t ? -1 : 1);
       });
     }
     var shown = {};
@@ -146,25 +145,16 @@
     apply();
   });
 
-  // ---------- favorites and recents (only if the browser keeps storage) ----------
+  // ---------- favorites (set in the recipe files) and recents (only if the browser keeps storage) ----------
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return null; }
   }
   function write(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
   }
-  var storageOK = (function () { var f = read('rp_favs'); return !!f && write('rp_favs', f); })();
+  var storageOK = (function () { var f = read('rp_recent'); return !!f && write('rp_recent', f); })();
+  var favs = data.filter(function (d) { return d.f; }).map(function (d) { return d.s; });
 
-  function paintStars() {
-    var favs = read('rp_favs') || [];
-    grid.querySelectorAll('.tile').forEach(function (t) {
-      var star = t.querySelector('.star');
-      var on = favs.indexOf(t.getAttribute('data-slug')) !== -1;
-      star.hidden = !storageOK;
-      star.setAttribute('aria-pressed', on ? 'true' : 'false');
-      star.textContent = on ? '★' : '☆';
-    });
-  }
   function shelf(id, slugs, hide) {
     var box = document.getElementById(id), row = box.querySelector('.row');
     slugs = slugs.filter(function (s) { return tiles[s]; });
@@ -179,24 +169,11 @@
   // Shelves only earn their space once the collection no longer fits on one screen.
   var SHELF_MIN = 9;
   function renderShelves(hide) {
-    if (!storageOK) return;
     if (data.length < SHELF_MIN) hide = true;
-    var favs = read('rp_favs') || [];
-    shelf('favs', favs, hide);
-    shelf('recent', (read('rp_recent') || []).filter(function (s) { return favs.indexOf(s) === -1; }).slice(0, 6), hide);
+    // Favorites already lead the grid with a gold star, so their shelf stays closed.
+    shelf('favs', [], true);
+    shelf('recent', (storageOK && read('rp_recent') || []).filter(function (s) { return favs.indexOf(s) === -1; }).slice(0, 6), hide);
   }
-  grid.addEventListener('click', function (ev) {
-    var star = ev.target.closest('.star');
-    if (!star) return;
-    var slug = star.parentNode.getAttribute('data-slug');
-    var favs = read('rp_favs') || [];
-    var i = favs.indexOf(slug);
-    if (i === -1) favs.unshift(slug); else favs.splice(i, 1);
-    write('rp_favs', favs);
-    paintStars();
-    apply();
-  });
-
   // ---------- voice search (only where Safari offers speech recognition) ----------
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var mic = document.getElementById('mic');
@@ -230,12 +207,11 @@
   var asked = '';
   try { asked = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
   if (asked) input.value = asked;
-  paintStars();
   apply();
   if (asked) {
     var d = clearWinner();
     if (d) { location.replace(d.u); return; }
   }
   // Coming back from a recipe: refresh shelves and keep whatever was typed.
-  window.addEventListener('pageshow', function (ev) { if (ev.persisted) { paintStars(); apply(); } });
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) apply(); });
 })();

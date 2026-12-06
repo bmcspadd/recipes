@@ -18,6 +18,7 @@ Recipe file (recipes/<name>.md):
     Credit: Photo by X, CC BY-SA 2.0, https://source      (optional)
     Source: Site name, https://original-recipe             (optional)
     Mix: chili-seasoning         (optional; a file in mixes/, see below)
+    Favorite: yes                (optional; gold star, listed first on the home screen)
 
     ## Ingredients
     - item
@@ -107,7 +108,8 @@ def human_minutes(total):
 
 def parse(path):
     recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "",
-              "link": "", "source": "", "category": "", "tags": [], "mixrefs": [], "mixes": [],
+              "link": "", "source": "", "category": "", "favorite": False, "tags": [], "mixrefs": [],
+              "mixes": [],
               "ingredients": [], "steps": [], "notes": []}
     section = "head"
     for raw in path.read_text(encoding="utf-8").splitlines():
@@ -128,7 +130,10 @@ def parse(path):
             extra = re.match(r"(image|credit|link|source|category)\s*:\s*(.+)", line, re.I)
             tags = re.match(r"tags\s*:\s*(.+)", line, re.I)
             mixref = re.match(r"mix\s*:\s*(.+)", line, re.I)
-            if extra:
+            fav = re.match(r"favou?rite\s*:\s*(.+)", line, re.I)
+            if fav:
+                recipe["favorite"] = fav.group(1).strip().lower() in ("yes", "y", "true", "1")
+            elif extra:
                 recipe[extra.group(1).lower()] = extra.group(2).strip()
             elif tags:
                 recipe["tags"] += [t.strip().lower() for t in tags.group(1).split(",") if t.strip()]
@@ -326,7 +331,7 @@ def recipe_page(r, shared, used_in):
               '<button type="button" data-x="3">3×</button></div>')
     jump_notes = '<a href="#notes">Notes</a>' if r["notes"] else ""
     body = f"""<nav class="bar"><a class="back" href="./">‹ Recipes</a>
-<button class="star" type="button" aria-label="Favorite" aria-pressed="false" hidden>☆</button></nav>
+{'<span class="star" role="img" aria-label="Favorite">★</span>' if r["favorite"] else ''}</nav>
 <article itemscope itemtype="https://schema.org/Recipe" data-slug="{r['slug']}">
 {hero_open}
 <h1 itemprop="name">{e(r["title"])}</h1>
@@ -362,12 +367,12 @@ def index_entry(r):
     if r["link"]:
         host = re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", r["link"])
         return {"s": r["slug"], "t": r["title"], "u": r["link"], "c": r["category"],
-                "g": r["tags"], "m": 0, "i": "", "h": host, "p": ""}
+                "g": r["tags"], "m": 0, "i": "", "h": host, "p": "", "f": int(r["favorite"])}
     words = " ".join(r["ingredients"] + [i for m in r["mixes"] for i in m["items"]])
     words = sorted(set(re.findall(r"[a-z]{3,}", words.lower())))
     return {"s": r["slug"], "t": r["title"], "u": r["slug"] + ".html", "c": r["category"],
             "g": r["tags"], "m": total, "i": " ".join(words), "h": "",
-            "p": ("images/thumbs/" + r["image"]) if r["image"] else ""}
+            "p": ("images/thumbs/" + r["image"]) if r["image"] else "", "f": int(r["favorite"])}
 
 
 def tile_html(x):
@@ -379,7 +384,7 @@ def tile_html(x):
     return (f'<div class="tile" data-slug="{x["s"]}">'
             f'<a href="{e(x["u"])}">{pic}<span class="tt">{e(x["t"])}</span>'
             f'<span class="tm">{e(sub)}</span></a>'
-            '<button class="star" type="button" aria-label="Favorite" aria-pressed="false" hidden>☆</button>'
+            + ('<span class="star" role="img" aria-label="Favorite">★</span>' if x["f"] else "") +
             "</div>")
 
 

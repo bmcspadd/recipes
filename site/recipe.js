@@ -24,30 +24,12 @@
     });
   }
 
-  // --- recents and favorite star ---
+  // --- recents ---
   if (slug) {
     var recent = read('rp_recent');
     if (recent) {
       recent = [slug].concat(recent.filter(function (s) { return s !== slug; })).slice(0, 8);
       write('rp_recent', recent);
-    }
-    var star = document.querySelector('.bar .star');
-    var favs = read('rp_favs');
-    if (star && favs && write('rp_favs', favs)) {
-      var paint = function () {
-        var on = favs.indexOf(slug) !== -1;
-        star.setAttribute('aria-pressed', on ? 'true' : 'false');
-        star.textContent = on ? '★' : '☆';
-      };
-      star.hidden = false;
-      paint();
-      star.addEventListener('click', function () {
-        favs = read('rp_favs') || [];
-        var i = favs.indexOf(slug);
-        if (i === -1) favs.unshift(slug); else favs.splice(i, 1);
-        write('rp_favs', favs);
-        paint();
-      });
     }
   }
 
