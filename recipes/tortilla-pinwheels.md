@@ -3,7 +3,7 @@
 Marilyn's recipe. Cream cheese, green chilies, olives and cheddar rolled in flour tortillas, chilled and sliced, with salsa for dipping.
 
 Category: Appetizers & Snacks
-Tags: make-ahead, vegetarian, no-cook
+Tags: family, make-ahead, vegetarian, no-cook
 Chill: several hours
 
 ## Ingredients
