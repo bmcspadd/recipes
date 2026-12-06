@@ -26,6 +26,5 @@ Credit: Photo by Willis Lam, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/Fi
 5. Mix-in: dig a hole in the center, add the mini chocolate chips, and press Mix-In.
 
 ## Notes
-Full 24 oz jar, including the chips: 730 calories, 43 g protein, 85 g carbs, 26 g fat. The higher carb count comes from the honey and chocolate chips.
 Check the top of the frozen jar before it goes in the machine. If it has a frozen dome, scrape it flat to save the blade.
 At a -10°F freezer, the first spin almost always looks like snow. The respin is what makes it creamy.

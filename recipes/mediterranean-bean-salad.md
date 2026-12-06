@@ -29,4 +29,4 @@ Source: Cookie and Kate, https://cookieandkate.com/mediterranean-bean-salad-reci
 4. Eat now, or cover and chill for 2 hours or more first.
 
 ## Notes
-About 249 calories per serving. Keeps 4 days in the fridge; add a little salt or lemon juice to leftovers if they taste flat.
+Keeps 4 days in the fridge; add a little salt or lemon juice to leftovers if they taste flat.

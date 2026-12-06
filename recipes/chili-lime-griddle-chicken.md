@@ -1,6 +1,6 @@
 # Chili-Lime Griddle Chicken
 
-Same thin-cutlet, hot-griddle method. Bright, smoky, a little sweet. About 310 kcal and 52 g protein per serving.
+Same thin-cutlet, hot-griddle method. Bright, smoky, a little sweet.
 
 Category: Mains
 Tags: griddle, high-protein

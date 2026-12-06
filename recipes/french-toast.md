@@ -18,6 +18,3 @@ Credit: Photo by Ocdp, CC0, https://commons.wikimedia.org/wiki/File:French_toast
 1. Whisk the eggs, cream, salt, cinnamon and vanilla together in a shallow dish.
 2. Turn each slice of bread in the mixture 2 to 3 times.
 3. Cook on medium heat for 2 minutes per side, until golden brown.
-
-## Notes
-About 200 calories per piece.

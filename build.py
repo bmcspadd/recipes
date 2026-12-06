@@ -54,6 +54,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import nutrition
+
 ROOT = Path(__file__).parent
 SRC = ROOT / "recipes"
 MIXES = ROOT / "mixes"
@@ -330,6 +332,19 @@ def recipe_page(r, shared, used_in):
               '<button type="button" data-x="2">2×</button>'
               '<button type="button" data-x="3">3×</button></div>')
     jump_notes = '<a href="#notes">Notes</a>' if r["notes"] else ""
+    facts = nutrition.rounded(r["slug"])
+    nutri = jump_nutri = ""
+    if facts:
+        info = nutrition.RECIPES[r["slug"]]
+        rows = "".join(f'<tr class="{"sub" if k in ("Saturated fat", "Fiber", "Sugars") else ""}">'
+                       f"<th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in facts)
+        why = f'<p class="nnote">{e(info["note"])}</p>' if info["note"] else ""
+        nutri = (f'<section id="nutrition" class="nutrition"><h2>Nutrition</h2>'
+                 f'<p class="nper">Estimated, per serving: {e(info["per"])}</p>'
+                 f"<table>{rows}</table>{why}"
+                 '<p class="nnote">Worked out from the ingredient list with typical values, '
+                 "so treat it as a guide. It does not change with the scale buttons.</p></section>")
+        jump_nutri = '<a href="#nutrition">Nutrition</a>'
     body = f"""<nav class="bar"><a class="back" href="./">‹ Recipes</a>
 {'<span class="star" role="img" aria-label="Favorite">★</span>' if r["favorite"] else ''}</nav>
 <article itemscope itemtype="https://schema.org/Recipe" data-slug="{r['slug']}">
@@ -338,7 +353,7 @@ def recipe_page(r, shared, used_in):
 {desc}
 <p class="meta">{meta}</p>
 {hero_close}
-<nav class="jump"><a href="#ingredients">Ingredients</a><a href="#steps">Steps</a>{jump_notes}</nav>
+<nav class="jump"><a href="#ingredients">Ingredients</a><a href="#steps">Steps</a>{jump_notes}{jump_nutri}</nav>
 <div class="cols">
 <section id="ingredients" class="ingredients"><div class="h2row"><h2>Ingredients</h2>{scaler}</div>
 <p class="scalenote" hidden>Scaled <b></b>. Amounts written in the steps, and in Start Cooking, stay at 1×.</p>
@@ -351,6 +366,7 @@ def recipe_page(r, shared, used_in):
 </ol></section>
 </div>
 {notes}
+{nutri}
 {credit}
 </article>
 <script src="{asset('recipe.js')}"></script>"""
@@ -465,6 +481,8 @@ def main():
             problems.append(f'{r["slug"]}: image recipes/images/{r["image"]} not found')
         if not r["ingredients"] or not r["steps"]:
             problems.append(f'{r["slug"]}: needs both Ingredients and Steps')
+        if not r["link"] and r["slug"] not in nutrition.RECIPES:
+            print(f'note: {r["slug"]} has no nutrition entry in nutrition.py')
         for ref in r["mixrefs"]:
             if ref not in shared:
                 problems.append(f'{r["slug"]}: Mix "{ref}" has no file mixes/{ref}.md')

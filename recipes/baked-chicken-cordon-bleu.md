@@ -34,4 +34,4 @@ Source: Skinnytaste, https://www.skinnytaste.com/chicken-cordon-bleu/
 
 ## Notes
 Air fryer: prepare through step 5, then heat the air fryer to 400°F. Spray both sides of the rolls with oil and cook in two batches for 12 minutes each, turning halfway.
-A serving is 2 pieces: about 378 kcal, 55 g protein, 8 g carbs, 10 g fat, 813 mg sodium.
+A serving is 2 pieces.

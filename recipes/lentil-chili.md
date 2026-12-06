@@ -28,4 +28,4 @@ Mix: chili-seasoning
 6. Serve hot with toppings such as cilantro, jalapeño, avocado or crushed corn chips.
 
 ## Notes
-About 398 calories per serving. Keeps 5 days in the fridge.
+Keeps 5 days in the fridge.

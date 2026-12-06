@@ -1,6 +1,6 @@
 # Griddle Chicken Shawarma
 
-Same method as the lemon-oregano chicken: thin, even cutlets, short marinade, hard sear. Warm spices, yogurt sauce, about 400 kcal and 55 g protein per serving.
+Same method as the lemon-oregano chicken: thin, even cutlets, short marinade, hard sear. Warm spices, yogurt sauce.
 
 Category: Mains
 Tags: griddle, high-protein, make-ahead

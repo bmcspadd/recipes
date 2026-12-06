@@ -1,6 +1,6 @@
 # Lemon-Oregano Griddle Chicken
 
-Pounded thin, quick-marinated, seared hard. Juicy every time, Mediterranean flavor, about 50 g protein per serving.
+Pounded thin, quick-marinated, seared hard. Juicy every time, Mediterranean flavor.
 
 Category: Mains
 Tags: griddle, high-protein

@@ -24,6 +24,5 @@ Credit: Photo by MichalPL, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File
 4. Spin: process on Lite Ice Cream. Add a splash of milk and Respin once.
 
 ## Notes
-Full 24 oz jar: 565 calories, 77 g protein, 36 g carbs, 13 g fat.
 Check the top of the frozen jar before it goes in the machine. If it has a frozen dome, scrape it flat to save the blade.
 At a -10°F freezer, the first spin almost always looks like snow. The respin is what makes it creamy.

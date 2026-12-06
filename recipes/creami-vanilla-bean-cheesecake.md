@@ -25,6 +25,5 @@ Credit: Photo by a.pasquier, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/Fi
 4. Spin: process on Ice Cream or Gelato. Add a splash of milk and Respin if it's crumbly.
 
 ## Notes
-Full 24 oz jar: 615 calories, 83 g protein, 40 g carbs, 14 g fat.
 Check the top of the frozen jar before it goes in the machine. If it has a frozen dome, scrape it flat to save the blade.
 At a -10°F freezer, the first spin almost always looks like snow. The respin is what makes it creamy.
