@@ -13,6 +13,7 @@ Recipe file (recipes/<name>.md):
     Serves: 4
     Prep: 10 min
     Cook: 1 hr 30 min
+    Freeze: 24 hr                (optional; Chill: also works; counted in total time)
     Image: my-photo.jpg          (optional; a file in recipes/images/)
     Credit: Photo by X, CC BY-SA 2.0, https://source      (optional)
     Source: Site name, https://original-recipe             (optional)
@@ -94,7 +95,7 @@ def minutes(text):
 
 
 def total_minutes(r):
-    return sum(minutes(r["meta"][k]) for k in ("prep", "cook") if k in r["meta"])
+    return sum(minutes(r["meta"][k]) for k in ("prep", "cook", "freeze", "chill") if k in r["meta"])
 
 
 def human_minutes(total):
@@ -123,7 +124,7 @@ def parse(path):
                 recipe["mixes"].append({"name": name, "items": [], "notes": [], "slug": ""})
             continue
         if section == "head":
-            m = re.match(r"(serves|prep|cook|yield|makes)\s*:\s*(.+)", line, re.I)
+            m = re.match(r"(serves|prep|cook|freeze|chill|yield|makes)\s*:\s*(.+)", line, re.I)
             extra = re.match(r"(image|credit|link|source|category)\s*:\s*(.+)", line, re.I)
             tags = re.match(r"tags\s*:\s*(.+)", line, re.I)
             mixref = re.match(r"mix\s*:\s*(.+)", line, re.I)
@@ -219,6 +220,7 @@ def json_ld(r):
             if iso:
                 data[prop] = iso
                 total += minutes(r["meta"][key])
+    total += sum(minutes(r["meta"][k]) for k in ("freeze", "chill") if k in r["meta"])
     if total:
         h, m = divmod(total, 60)
         data["totalTime"] = "PT" + (f"{h}H" if h else "") + (f"{m}M" if m else "")
