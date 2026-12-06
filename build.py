@@ -24,6 +24,14 @@ Recipe file format:
     ## Notes
     anything
 
+A recipe can carry a small mix you sometimes make from scratch (a spice
+blend, a dressing). It shows as a tap-to-open checklist under the ingredient
+whose text contains the mix name:
+
+    ## Mix: Chili seasoning
+    - 2 tbsp chili powder
+    Any other line is a note shown under the list.
+
 A recipe that lives on someone else's website is just a title and a link;
 it appears in the index and opens the original page:
 
@@ -67,7 +75,7 @@ def minutes(text):
 
 
 def parse(path):
-    recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "", "link": "", "source": "",
+    recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "", "link": "", "source": "", "mixes": [],
               "ingredients": [], "steps": [], "notes": []}
     section = "head"
     for raw in path.read_text(encoding="utf-8").splitlines():
@@ -79,6 +87,9 @@ def parse(path):
             continue
         if line.startswith("## "):
             section = line[3:].strip().lower()
+            if section.startswith("mix"):
+                name = line[3:].split(":", 1)[-1].strip() or "Mix"
+                recipe["mixes"].append({"name": name, "items": [], "notes": []})
             continue
         if section == "head":
             m = re.match(r"(serves|prep|cook|yield|makes)\s*:\s*(.+)", line, re.I)
@@ -89,6 +100,12 @@ def parse(path):
                 recipe["meta"][m.group(1).lower()] = m.group(2).strip()
             else:
                 recipe["description"] = (recipe["description"] + " " + line).strip()
+        elif section.startswith("mix"):
+            mix = recipe["mixes"][-1]
+            if re.match(r"[-*•]\s", line):
+                mix["items"].append(re.sub(r"^[-*•]\s*", "", line))
+            else:
+                mix["notes"].append(line)
         elif section.startswith("ingredient"):
             recipe["ingredients"].append(re.sub(r"^[-*•]\s*", "", line))
         elif section.startswith(("step", "instruction", "method", "direction")):
@@ -152,9 +169,23 @@ def page(title, body, head_extra=""):
 def recipe_page(r):
     e = html.escape
     meta = " · ".join(f"{k.capitalize()} {e(v)}" for k, v in r["meta"].items())
-    ingredients = "\n".join(
-        f'<li><label><input type="checkbox"><span itemprop="recipeIngredient">{e(i)}</span></label></li>'
-        for i in r["ingredients"])
+    def mix_html(mix):
+        items = "".join(
+            f'<li><label><input type="checkbox"><span>{e(i)}</span></label></li>'
+            for i in mix["items"])
+        notes = "".join(f'<p>{e(n)}</p>' for n in mix["notes"])
+        return (f'<li class="mix"><details><summary>Make the {e(mix["name"].lower())}</summary>'
+                f'<ul>{items}</ul>{notes}</details></li>')
+
+    rows, pending = [], list(r["mixes"])
+    for i in r["ingredients"]:
+        rows.append('<li><label><input type="checkbox">'
+                    f'<span itemprop="recipeIngredient">{e(i)}</span></label></li>')
+        for mix in [m for m in pending if m["name"].lower() in i.lower()]:
+            rows.append(mix_html(mix))
+            pending.remove(mix)
+    rows += [mix_html(m) for m in pending]
+    ingredients = "\n".join(rows)
     steps = "\n".join(
         f'<li itemprop="recipeInstructions">{e(s)}</li>' for s in r["steps"])
     notes = ""
@@ -237,6 +268,12 @@ ul,ol{margin:0;padding:0}
 .ingredients label{display:flex;gap:14px;align-items:center;padding:12px 4px;cursor:pointer}
 .ingredients input{width:28px;height:28px;flex:none;accent-color:var(--accent)}
 .ingredients input:checked+span{color:var(--muted);text-decoration:line-through}
+.ingredients li.mix{border-bottom:1px solid var(--line);background:var(--card);border-radius:0 0 12px 12px}
+.mix summary{padding:12px 14px;color:var(--accent);font-weight:600;cursor:pointer;font-size:.9em}
+.mix ul{padding:0 10px 0 22px}
+.mix ul li{font-size:.92em}
+.mix ul li:last-child{border-bottom:0}
+.mix p{margin:0;padding:6px 16px 14px;color:var(--muted);font-size:.8em}
 .steps ol{list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:14px 4px 14px 56px;border-bottom:1px solid var(--line);cursor:pointer}
 .steps li::before{content:counter(s);position:absolute;left:4px;top:14px;width:38px;height:38px;border-radius:50%;

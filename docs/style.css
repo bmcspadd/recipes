@@ -17,6 +17,12 @@ ul,ol{margin:0;padding:0}
 .ingredients label{display:flex;gap:14px;align-items:center;padding:12px 4px;cursor:pointer}
 .ingredients input{width:28px;height:28px;flex:none;accent-color:var(--accent)}
 .ingredients input:checked+span{color:var(--muted);text-decoration:line-through}
+.ingredients li.mix{border-bottom:1px solid var(--line);background:var(--card);border-radius:0 0 12px 12px}
+.mix summary{padding:12px 14px;color:var(--accent);font-weight:600;cursor:pointer;font-size:.9em}
+.mix ul{padding:0 10px 0 22px}
+.mix ul li{font-size:.92em}
+.mix ul li:last-child{border-bottom:0}
+.mix p{margin:0;padding:6px 16px 14px;color:var(--muted);font-size:.8em}
 .steps ol{list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:14px 4px 14px 56px;border-bottom:1px solid var(--line);cursor:pointer}
 .steps li::before{content:counter(s);position:absolute;left:4px;top:14px;width:38px;height:38px;border-radius:50%;
