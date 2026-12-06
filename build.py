@@ -11,6 +11,8 @@ Recipe file format:
     Serves: 4
     Prep: 10 min
     Cook: 1 hr 30 min
+    Image: my-photo.jpg          (optional; a file in recipes/images/)
+    Credit: Photo by X, CC BY-SA 2.0, https://source   (optional)
 
     ## Ingredients
     - item
@@ -30,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / "recipes"
 OUT = ROOT / "docs"
+SITE_URL = "https://bmcspadd.github.io/recipes/"
 
 
 def slugify(text):
@@ -57,7 +60,7 @@ def minutes(text):
 
 
 def parse(path):
-    recipe = {"title": path.stem, "description": "", "meta": {},
+    recipe = {"title": path.stem, "description": "", "meta": {}, "image": "", "credit": "",
               "ingredients": [], "steps": [], "notes": []}
     section = "head"
     for raw in path.read_text(encoding="utf-8").splitlines():
@@ -72,7 +75,10 @@ def parse(path):
             continue
         if section == "head":
             m = re.match(r"(serves|prep|cook|yield|makes)\s*:\s*(.+)", line, re.I)
-            if m:
+            extra = re.match(r"(image|credit)\s*:\s*(.+)", line, re.I)
+            if extra:
+                recipe[extra.group(1).lower()] = extra.group(2).strip()
+            elif m:
                 recipe["meta"][m.group(1).lower()] = m.group(2).strip()
             else:
                 recipe["description"] = (recipe["description"] + " " + line).strip()
@@ -99,6 +105,8 @@ def json_ld(r):
     }
     if r["description"]:
         data["description"] = r["description"]
+    if r["image"]:
+        data["image"] = [SITE_URL + "images/" + r["image"]]
     servings = r["meta"].get("serves") or r["meta"].get("yield") or r["meta"].get("makes")
     if servings:
         data["recipeYield"] = servings
@@ -146,11 +154,22 @@ def recipe_page(r):
     if r["notes"]:
         notes = "<section><h2>Notes</h2>" + "".join(f"<p>{e(n)}</p>" for n in r["notes"]) + "</section>"
     desc = f'<p class="desc" itemprop="description">{e(r["description"])}</p>' if r["description"] else ""
+    hero_open = hero_close = credit = ""
+    if r["image"]:
+        src = "images/" + e(r["image"])
+        hero_open = (f'<header class="hero"><img itemprop="image" src="{src}" alt="">'
+                     '<div class="hero-text">')
+        hero_close = "</div></header>"
+    if r["credit"]:
+        text = re.sub(r"(https?://\S+)", r'<a href="\1">source</a>', e(r["credit"]))
+        credit = f'<p class="credit">{text}</p>'
     body = f"""<nav><a href="./">← All recipes</a></nav>
 <article itemscope itemtype="https://schema.org/Recipe">
+{hero_open}
 <h1 itemprop="name">{e(r["title"])}</h1>
 {desc}
 <p class="meta">{meta}</p>
+{hero_close}
 <div class="cols">
 <section class="ingredients"><h2>Ingredients</h2>
 <ul>
@@ -162,9 +181,13 @@ def recipe_page(r):
 </ol></section>
 </div>
 {notes}
+{credit}
 </article>
 <script src="recipe.js"></script>"""
     head = f'<script type="application/ld+json">\n{json_ld(r)}\n</script>'
+    if r["image"]:
+        head = (f'<meta property="og:image" content="{e(SITE_URL)}images/{e(r["image"])}">\n'
+                f'<meta property="og:title" content="{e(r["title"])}">\n' + head)
     return page(r["title"], body, head)
 
 
@@ -203,6 +226,12 @@ ul,ol{margin:0;padding:0}
 background:var(--accent);color:#fff;font-weight:600;display:grid;place-items:center;font-size:.85em}
 .steps li.done{color:var(--muted)}
 .steps li.done::before{background:var(--line);color:var(--muted)}
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;background:#222}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-text{position:relative;width:100%;padding:90px 24px 18px;color:#fff;
+background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
+.hero-text .desc,.hero-text .meta{color:rgba(255,255,255,.88)}
+.credit{margin-top:2.5em;font-size:.6em;color:var(--muted)}
 .index{list-style:none}
 .index a{display:block;padding:18px 20px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);
 border-radius:14px;color:var(--fg);font-weight:600}
@@ -236,6 +265,8 @@ def main():
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
     (OUT / "recipe.js").write_text(JS, encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    if (SRC / "images").exists():
+        shutil.copytree(SRC / "images", OUT / "images")
     print(f"Built {len(recipes)} recipe(s) into {OUT}")
 
 

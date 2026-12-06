@@ -5,6 +5,8 @@ A sample recipe to test the display. Replace it with your own.
 Serves: 6
 Prep: 15 min
 Cook: 45 min
+Image: weeknight-chili.jpg
+Credit: Photo by cyclonebill, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Chili_con_carne_(4431800858).jpg
 
 ## Ingredients
 - 1 tbsp olive oil
